@@ -1,0 +1,2600 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab560
+\pard\pardeftab560\slleading20\partightenfactor0
+
+\f0\fs26 \cf0 ```html\
+<!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <!--\
+    Mangu Records Platform - Landing Page\
+    Single-file HTML with embedded CSS & JS\
+  -->\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <title>Mangu Records Platform \'96 Your Music Career, Amplified</title>\
+\
+  <!-- Google Fonts -->\
+  <link rel="preconnect" href="https://fonts.googleapis.com" />\
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\
+  <link\
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"\
+    rel="stylesheet"\
+  />\
+\
+  <!-- Font Awesome v6 -->\
+  <link\
+    rel="stylesheet"\
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"\
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="\
+    crossorigin="anonymous"\
+    referrerpolicy="no-referrer"\
+  />\
+\
+  <style>\
+    :root \{\
+      --bg-main: #050508;\
+      --bg-elevated: #111119;\
+      --bg-elevated-soft: #151521;\
+      --bg-card: #181827;\
+      --border-subtle: rgba(255, 255, 255, 0.06);\
+      --accent-red: #ff2a2a;\
+      --accent-gold: #ffd700;\
+      --accent-muted: #646680;\
+      --text-primary: #f9f9ff;\
+      --text-secondary: #c4c6d9;\
+      --text-muted: #8a8dac;\
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);\
+      --radius-lg: 18px;\
+      --radius-md: 12px;\
+      --radius-pill: 999px;\
+      --nav-height: 76px;\
+      --transition-fast: 0.18s ease-out;\
+      --transition-med: 0.26s ease-out;\
+      --max-width: 1200px;\
+    \}\
+\
+    * \{\
+      box-sizing: border-box;\
+      margin: 0;\
+      padding: 0;\
+    \}\
+\
+    html \{\
+      scroll-behavior: smooth;\
+      scroll-padding-top: calc(var(--nav-height) + 24px);\
+    \}\
+\
+    body \{\
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;\
+      background: radial-gradient(circle at top left, #22101f 0, #050508 54%, #050508 100%);\
+      color: var(--text-primary);\
+      -webkit-font-smoothing: antialiased;\
+    \}\
+\
+    img \{\
+      max-width: 100%;\
+      display: block;\
+    \}\
+\
+    a \{\
+      color: inherit;\
+      text-decoration: none;\
+    \}\
+\
+    button \{\
+      font-family: inherit;\
+    \}\
+\
+    /* ---------- Layout Utilities ---------- */\
+\
+    .page-wrap \{\
+      min-height: 100vh;\
+      display: flex;\
+      flex-direction: column;\
+    \}\
+\
+    .inner-width \{\
+      max-width: var(--max-width);\
+      margin: 0 auto;\
+      padding: 0 1.5rem;\
+    \}\
+\
+    section \{\
+      padding: 4.5rem 0;\
+    \}\
+\
+    .section-header \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.75rem;\
+      margin-bottom: 2.5rem;\
+    \}\
+\
+    .section-kicker \{\
+      font-size: 0.78rem;\
+      letter-spacing: 0.12em;\
+      text-transform: uppercase;\
+      color: var(--accent-gold);\
+      font-weight: 600;\
+    \}\
+\
+    .section-title \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: 1.9rem;\
+      letter-spacing: 0.02em;\
+    \}\
+\
+    .section-subtitle \{\
+      max-width: 560px;\
+      color: var(--text-secondary);\
+      font-size: 0.98rem;\
+    \}\
+\
+    /* ---------- Navigation ---------- */\
+\
+    header \{\
+      position: sticky;\
+      top: 0;\
+      z-index: 40;\
+      backdrop-filter: blur(16px);\
+      background: linear-gradient(to bottom, rgba(5, 5, 8, 0.94), rgba(5, 5, 8, 0.86));\
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);\
+    \}\
+\
+    .nav \{\
+      height: var(--nav-height);\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      gap: 1.5rem;\
+    \}\
+\
+    .nav-left \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.75rem;\
+    \}\
+\
+    .logo-mark \{\
+      width: 34px;\
+      height: 34px;\
+      border-radius: 11px;\
+      background: radial-gradient(circle at 30% 20%, #ff7b7b 0, #ff2a2a 42%, rgba(255, 42, 42, 0.05) 100%);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      color: #fff7f7;\
+      box-shadow:\
+        0 0 0 1px rgba(255, 255, 255, 0.08),\
+        0 12px 24px rgba(0, 0, 0, 0.7);\
+    \}\
+\
+    .logo-mark i \{\
+      font-size: 1rem;\
+    \}\
+\
+    .logo-text \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.12rem;\
+    \}\
+\
+    .logo-title \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: 1.02rem;\
+      letter-spacing: 0.08em;\
+      text-transform: uppercase;\
+    \}\
+\
+    .logo-tagline \{\
+      font-size: 0.7rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .nav-links \{\
+      display: flex;\
+      align-items: center;\
+      gap: 1.5rem;\
+      font-size: 0.9rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .nav-links a \{\
+      position: relative;\
+      padding: 0.15rem 0;\
+    \}\
+\
+    .nav-links a::after \{\
+      content: '';\
+      position: absolute;\
+      left: 0;\
+      bottom: -4px;\
+      width: 0;\
+      height: 2px;\
+      border-radius: 999px;\
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));\
+      transition: width var(--transition-med);\
+    \}\
+\
+    .nav-links a:hover::after \{\
+      width: 100%;\
+    \}\
+\
+    .nav-cta \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.75rem;\
+    \}\
+\
+    .btn \{\
+      position: relative;\
+      display: inline-flex;\
+      align-items: center;\
+      justify-content: center;\
+      gap: 0.4rem;\
+      padding: 0.6rem 1.15rem;\
+      border-radius: var(--radius-pill);\
+      border: 1px solid transparent;\
+      font-size: 0.86rem;\
+      font-weight: 500;\
+      cursor: pointer;\
+      background: none;\
+      color: var(--text-primary);\
+      transition:\
+        transform var(--transition-fast),\
+        box-shadow var(--transition-fast),\
+        background var(--transition-fast),\
+        border-color var(--transition-fast),\
+        color var(--transition-fast);\
+    \}\
+\
+    .btn-primary \{\
+      background: linear-gradient(135deg, #ff2a2a, #ff6b4a);\
+      box-shadow: 0 14px 32px rgba(255, 42, 42, 0.26);\
+    \}\
+\
+    .btn-primary:hover \{\
+      transform: translateY(-1px);\
+      box-shadow: 0 18px 40px rgba(255, 42, 42, 0.36);\
+    \}\
+\
+    .btn-outline \{\
+      border-color: rgba(255, 255, 255, 0.2);\
+      background: rgba(15, 15, 25, 0.7);\
+    \}\
+\
+    .btn-outline:hover \{\
+      border-color: rgba(255, 255, 255, 0.4);\
+      background: rgba(20, 20, 35, 0.9);\
+    \}\
+\
+    .btn-ghost \{\
+      border-color: transparent;\
+      background: transparent;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .btn-ghost:hover \{\
+      color: var(--text-primary);\
+      background: rgba(255, 255, 255, 0.06);\
+    \}\
+\
+    .nav-hamburger \{\
+      display: none;\
+      width: 36px;\
+      height: 36px;\
+      border-radius: 999px;\
+      border: 1px solid rgba(255, 255, 255, 0.16);\
+      background: rgba(10, 10, 16, 0.9);\
+      align-items: center;\
+      justify-content: center;\
+      cursor: pointer;\
+    \}\
+\
+    .nav-hamburger span \{\
+      width: 18px;\
+      height: 2px;\
+      background: #ffffff;\
+      border-radius: 999px;\
+      position: relative;\
+      transition: all var(--transition-med);\
+    \}\
+\
+    .nav-hamburger span::before,\
+    .nav-hamburger span::after \{\
+      content: '';\
+      position: absolute;\
+      left: 0;\
+      width: 18px;\
+      height: 2px;\
+      background: #ffffff;\
+      border-radius: 999px;\
+      transition: all var(--transition-med);\
+    \}\
+\
+    .nav-hamburger span::before \{\
+      top: -6px;\
+    \}\
+\
+    .nav-hamburger span::after \{\
+      top: 6px;\
+    \}\
+\
+    .nav-hamburger.active span \{\
+      background: transparent;\
+    \}\
+\
+    .nav-hamburger.active span::before \{\
+      top: 0;\
+      transform: rotate(45deg);\
+    \}\
+\
+    .nav-hamburger.active span::after \{\
+      top: 0;\
+      transform: rotate(-45deg);\
+    \}\
+\
+    .nav-menu-mobile \{\
+      display: none;\
+      flex-direction: column;\
+      gap: 1.25rem;\
+      padding: 0.75rem 1.5rem 1.25rem;\
+      background: radial-gradient(circle at top, #1b101c 0, #050508 65%, #050508 100%);\
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);\
+    \}\
+\
+    .nav-menu-mobile a \{\
+      font-size: 0.96rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .nav-menu-mobile .mobile-cta-row \{\
+      display: flex;\
+      gap: 0.75rem;\
+      flex-wrap: wrap;\
+    \}\
+\
+    /* ---------- Hero ---------- */\
+\
+    .hero \{\
+      padding-top: 3.2rem;\
+      padding-bottom: 4.5rem;\
+    \}\
+\
+    .hero-grid \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);\
+      gap: 3.25rem;\
+      align-items: center;\
+    \}\
+\
+    .hero-kicker-pill \{\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.5rem;\
+      padding: 0.18rem 0.35rem 0.18rem 0.18rem;\
+      border-radius: var(--radius-pill);\
+      background: rgba(255, 42, 42, 0.08);\
+      border: 1px solid rgba(255, 42, 42, 0.38);\
+      margin-bottom: 1.3rem;\
+    \}\
+\
+    .hero-kicker-pill span.icon \{\
+      width: 24px;\
+      height: 24px;\
+      border-radius: 999px;\
+      display: inline-flex;\
+      align-items: center;\
+      justify-content: center;\
+      background: radial-gradient(circle at 20% 0, #ffdf7f 0, #ff2a2a 60%, #451015 100%);\
+      color: #050508;\
+      box-shadow: 0 0 0 1px rgba(5, 5, 8, 0.4);\
+    \}\
+\
+    .hero-kicker-pill span.text \{\
+      font-size: 0.73rem;\
+      letter-spacing: 0.12em;\
+      text-transform: uppercase;\
+      color: var(--accent-gold);\
+    \}\
+\
+    .hero-title \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: clamp(2.4rem, 4vw, 3rem);\
+      line-height: 1.04;\
+      letter-spacing: 0.03em;\
+      margin-bottom: 0.9rem;\
+    \}\
+\
+    .hero-title span.highlight \{\
+      background: linear-gradient(120deg, #ffdf7f 0, #ff2a2a 44%, #ff7af0 100%);\
+      -webkit-background-clip: text;\
+      color: transparent;\
+    \}\
+\
+    .hero-subtitle \{\
+      max-width: 540px;\
+      color: var(--text-secondary);\
+      font-size: 0.98rem;\
+      line-height: 1.6;\
+      margin-bottom: 1.75rem;\
+    \}\
+\
+    .hero-subtitle strong \{\
+      font-weight: 600;\
+      color: #ffffff;\
+    \}\
+\
+    .hero-cta-row \{\
+      display: flex;\
+      flex-wrap: wrap;\
+      gap: 0.8rem;\
+      margin-bottom: 1.6rem;\
+    \}\
+\
+    .hero-meta-row \{\
+      display: flex;\
+      flex-wrap: wrap;\
+      gap: 1.5rem;\
+      align-items: center;\
+      font-size: 0.8rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .hero-meta-row .dot \{\
+      width: 4px;\
+      height: 4px;\
+      border-radius: 999px;\
+      background: rgba(255, 255, 255, 0.26);\
+    \}\
+\
+    .hero-meta-row .stat \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.45rem;\
+    \}\
+\
+    .hero-meta-row .stat strong \{\
+      color: #ffffff;\
+      font-weight: 600;\
+    \}\
+\
+    /* Hero right: waveform + dashboard card */\
+\
+    .hero-visual-wrap \{\
+      position: relative;\
+    \}\
+\
+    .hero-glow \{\
+      position: absolute;\
+      inset: 0;\
+      filter: blur(40px);\
+      background:\
+        radial-gradient(circle at 10% 10%, rgba(255, 214, 94, 0.5) 0, transparent 40%),\
+        radial-gradient(circle at 90% 20%, rgba(255, 42, 42, 0.7) 0, transparent 50%),\
+        radial-gradient(circle at 50% 100%, rgba(151, 71, 255, 0.5) 0, transparent 55%);\
+      opacity: 0.8;\
+      mix-blend-mode: screen;\
+      pointer-events: none;\
+    \}\
+\
+    .hero-panel \{\
+      position: relative;\
+      background: radial-gradient(circle at top left, #242438 0, #161622 50%, #10101a 100%);\
+      border-radius: 22px;\
+      border: 1px solid rgba(255, 255, 255, 0.08);\
+      padding: 1.35rem 1.4rem 1.2rem;\
+      box-shadow: var(--shadow-soft);\
+      overflow: hidden;\
+      isolation: isolate;\
+      z-index: 1;\
+    \}\
+\
+    .hero-panel-top \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      margin-bottom: 1rem;\
+    \}\
+\
+    .hero-panel-user \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.7rem;\
+    \}\
+\
+    .avatar \{\
+      width: 34px;\
+      height: 34px;\
+      border-radius: 999px;\
+      background: url('https://images.unsplash.com/photo-1545243424-0ce743321e11?auto=format&fit=crop&w=200&q=80')\
+        center / cover no-repeat;\
+      border: 2px solid rgba(255, 255, 255, 0.7);\
+      box-shadow: 0 0 0 2px rgba(5, 5, 8, 0.8);\
+    \}\
+\
+    .hero-panel-user-info \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.12rem;\
+    \}\
+\
+    .hero-panel-user-name \{\
+      font-size: 0.84rem;\
+      font-weight: 600;\
+    \}\
+\
+    .hero-panel-user-role \{\
+      font-size: 0.7rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .hero-panel-badges \{\
+      display: flex;\
+      gap: 0.5rem;\
+      font-size: 0.68rem;\
+    \}\
+\
+    .hero-panel-badge \{\
+      padding: 0.18rem 0.45rem;\
+      border-radius: 999px;\
+      border: 1px solid rgba(255, 255, 255, 0.24);\
+      background: rgba(12, 12, 20, 0.75);\
+      color: var(--text-secondary);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.3rem;\
+    \}\
+\
+    .hero-panel-badge i \{\
+      font-size: 0.7rem;\
+      color: var(--accent-gold);\
+    \}\
+\
+    .hero-panel-waveform \{\
+      position: relative;\
+      margin: 0.4rem 0 1.1rem;\
+      padding: 0.65rem 0.6rem 0.7rem;\
+      border-radius: 16px;\
+      background: linear-gradient(\
+        135deg,\
+        rgba(255, 255, 255, 0.02),\
+        rgba(255, 255, 255, 0.03)\
+      );\
+      border: 1px solid rgba(255, 255, 255, 0.08);\
+      overflow: hidden;\
+    \}\
+\
+    .wave-row \{\
+      display: flex;\
+      align-items: flex-end;\
+      gap: 2px;\
+      height: 46px;\
+      overflow: hidden;\
+    \}\
+\
+    .wave-bar \{\
+      width: 3px;\
+      border-radius: 999px;\
+      background: linear-gradient(180deg, #ffd700, #ff2a2a);\
+      opacity: 0.55;\
+      animation: pulse 2s ease-in-out infinite;\
+    \}\
+\
+    .wave-bar:nth-child(3n) \{\
+      animation-delay: 0.2s;\
+    \}\
+\
+    .wave-bar:nth-child(4n) \{\
+      animation-delay: 0.4s;\
+    \}\
+\
+    .wave-bar:nth-child(5n) \{\
+      animation-delay: 0.1s;\
+    \}\
+\
+    .wavebar-1 \{\
+      height: 12px;\
+    \}\
+    .wavebar-2 \{\
+      height: 20px;\
+    \}\
+    .wavebar-3 \{\
+      height: 32px;\
+    \}\
+    .wavebar-4 \{\
+      height: 40px;\
+    \}\
+    .wavebar-5 \{\
+      height: 28px;\
+    \}\
+\
+    @keyframes pulse \{\
+      0%,\
+      100% \{\
+        transform: scaleY(0.9);\
+        opacity: 0.4;\
+      \}\
+      50% \{\
+        transform: scaleY(1.3);\
+        opacity: 0.9;\
+      \}\
+    \}\
+\
+    .wave-label-row \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      margin-top: 0.35rem;\
+      font-size: 0.72rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .wave-label-row span strong \{\
+      color: var(--accent-gold);\
+      font-weight: 600;\
+    \}\
+\
+    .hero-panel-metrics \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 0.65rem;\
+      margin-bottom: 0.2rem;\
+    \}\
+\
+    .metric-card \{\
+      padding: 0.55rem 0.6rem;\
+      border-radius: 12px;\
+      background: linear-gradient(\
+        135deg,\
+        rgba(255, 255, 255, 0.04),\
+        rgba(15, 15, 25, 0.9)\
+      );\
+      border: 1px solid rgba(255, 255, 255, 0.06);\
+      font-size: 0.7rem;\
+    \}\
+\
+    .metric-label \{\
+      color: var(--text-muted);\
+      margin-bottom: 0.22rem;\
+    \}\
+\
+    .metric-value \{\
+      font-size: 0.86rem;\
+      font-weight: 600;\
+    \}\
+\
+    .metric-trend \{\
+      font-size: 0.68rem;\
+      color: #4cf29b;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.25rem;\
+    \}\
+\
+    .metric-trend.neg \{\
+      color: #ff7b7b;\
+    \}\
+\
+    .hero-panel-footer \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      margin-top: 0.5rem;\
+      font-size: 0.72rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .hero-panel-footer .pill \{\
+      padding: 0.16rem 0.5rem;\
+      border-radius: 999px;\
+      background: rgba(255, 255, 255, 0.06);\
+      border: 1px solid rgba(255, 255, 255, 0.12);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.3rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .hero-panel-footer .pill i \{\
+      color: var(--accent-gold);\
+    \}\
+\
+    .hero-panel-footer span strong \{\
+      color: var(--text-primary);\
+      font-weight: 600;\
+    \}\
+\
+    /* ---------- Value Proposition Cards ---------- */\
+\
+    .value-section \{\
+      background: radial-gradient(circle at top, #191427 0, #050508 58%, #050508 100%);\
+    \}\
+\
+    .value-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 1.5rem;\
+    \}\
+\
+    .value-card \{\
+      position: relative;\
+      padding: 1.35rem 1.2rem;\
+      border-radius: var(--radius-lg);\
+      background: radial-gradient(circle at 10% 0, rgba(255, 42, 42, 0.13) 0, #151521 48%, #12121b 100%);\
+      border: 1px solid rgba(255, 255, 255, 0.06);\
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);\
+      overflow: hidden;\
+      transition:\
+        transform var(--transition-med),\
+        box-shadow var(--transition-med),\
+        border-color var(--transition-med),\
+        background var(--transition-med);\
+    \}\
+\
+    .value-card::before \{\
+      content: '';\
+      position: absolute;\
+      right: -40px;\
+      top: -40px;\
+      width: 120px;\
+      height: 120px;\
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.28) 0, transparent 60%);\
+      opacity: 0;\
+      transition: opacity var(--transition-med);\
+      pointer-events: none;\
+    \}\
+\
+    .value-card:hover \{\
+      transform: translateY(-4px);\
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.8);\
+      border-color: rgba(255, 255, 255, 0.14);\
+    \}\
+\
+    .value-card:hover::before \{\
+      opacity: 1;\
+    \}\
+\
+    .value-icon \{\
+      width: 38px;\
+      height: 38px;\
+      border-radius: 14px;\
+      display: inline-flex;\
+      align-items: center;\
+      justify-content: center;\
+      margin-bottom: 0.9rem;\
+      background: radial-gradient(circle at 30% 30%, #ffd700 0, #ff2a2a 40%, #5712ff 100%);\
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);\
+    \}\
+\
+    .value-icon i \{\
+      color: #050508;\
+    \}\
+\
+    .value-title \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: 1.1rem;\
+      margin-bottom: 0.4rem;\
+    \}\
+\
+    .value-description \{\
+      font-size: 0.88rem;\
+      color: var(--text-secondary);\
+      margin-bottom: 0.75rem;\
+    \}\
+\
+    .value-features \{\
+      list-style: none;\
+      display: flex;\
+      flex-wrap: wrap;\
+      gap: 0.5rem;\
+      font-size: 0.78rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .value-features li \{\
+      padding: 0.14rem 0.5rem;\
+      border-radius: var(--radius-pill);\
+      border: 1px dashed rgba(255, 255, 255, 0.18);\
+      background: rgba(5, 5, 8, 0.65);\
+    \}\
+\
+    /* ---------- Platform Preview ---------- */\
+\
+    .platform-section \{\
+      padding-top: 4.2rem;\
+    \}\
+\
+    .platform-layout \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);\
+      gap: 3rem;\
+      align-items: center;\
+    \}\
+\
+    .platform-copy \{\
+      font-size: 0.95rem;\
+      color: var(--text-secondary);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 1.1rem;\
+    \}\
+\
+    .platform-copy p \{\
+      line-height: 1.7;\
+    \}\
+\
+    .platform-copy ul \{\
+      list-style: none;\
+      margin-top: 0.4rem;\
+      display: grid;\
+      grid-template-columns: repeat(2, minmax(0, 1fr));\
+      gap: 0.6rem 1.25rem;\
+    \}\
+\
+    .platform-copy li \{\
+      font-size: 0.86rem;\
+      color: var(--text-muted);\
+      display: flex;\
+      align-items: center;\
+      gap: 0.45rem;\
+    \}\
+\
+    .platform-copy li i \{\
+      font-size: 0.75rem;\
+      color: var(--accent-gold);\
+    \}\
+\
+    .tabs \{\
+      display: flex;\
+      gap: 0.6rem;\
+      margin-bottom: 1rem;\
+      flex-wrap: wrap;\
+    \}\
+\
+    .tab-btn \{\
+      border-radius: var(--radius-pill);\
+      border: 1px solid rgba(255, 255, 255, 0.12);\
+      background: rgba(10, 10, 18, 0.9);\
+      padding: 0.4rem 0.9rem;\
+      font-size: 0.78rem;\
+      color: var(--text-muted);\
+      cursor: pointer;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.4rem;\
+      transition:\
+        border-color var(--transition-fast),\
+        background var(--transition-fast),\
+        color var(--transition-fast),\
+        box-shadow var(--transition-fast),\
+        transform var(--transition-fast);\
+    \}\
+\
+    .tab-btn.active \{\
+      color: var(--text-primary);\
+      border-color: rgba(255, 42, 42, 0.6);\
+      background: radial-gradient(circle at 0 0, rgba(255, 215, 0, 0.28) 0, rgba(255, 42, 42, 0.16) 48%, #11111c 100%);\
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);\
+      transform: translateY(-1px);\
+    \}\
+\
+    .tab-btn i \{\
+      font-size: 0.8rem;\
+    \}\
+\
+    .preview-card \{\
+      position: relative;\
+      border-radius: 20px;\
+      background: radial-gradient(circle at top left, #26263b 0, #171726 50%, #101018 100%);\
+      padding: 1rem;\
+      border: 1px solid rgba(255, 255, 255, 0.08);\
+      box-shadow: var(--shadow-soft);\
+      overflow: hidden;\
+    \}\
+\
+    .preview-toolbar \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      margin-bottom: 0.85rem;\
+      font-size: 0.74rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .preview-dots \{\
+      display: flex;\
+      gap: 0.3rem;\
+    \}\
+\
+    .preview-dot \{\
+      width: 7px;\
+      height: 7px;\
+      border-radius: 50%;\
+      background: #ff5f57;\
+    \}\
+\
+    .preview-dot:nth-child(2) \{\
+      background: #febc2e;\
+    \}\
+\
+    .preview-dot:nth-child(3) \{\
+      background: #28c840;\
+    \}\
+\
+    .preview-tag \{\
+      padding: 0.12rem 0.5rem;\
+      border-radius: 999px;\
+      background: rgba(0, 0, 0, 0.32);\
+      border: 1px solid rgba(255, 255, 255, 0.16);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.3rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .preview-tag i \{\
+      color: var(--accent-gold);\
+    \}\
+\
+    .preview-content \{\
+      position: relative;\
+      border-radius: 14px;\
+      overflow: hidden;\
+      border: 1px solid rgba(255, 255, 255, 0.04);\
+      background: rgba(0, 0, 0, 0.6);\
+    \}\
+\
+    .tab-panel \{\
+      display: none;\
+    \}\
+\
+    .tab-panel.active \{\
+      display: block;\
+    \}\
+\
+    .preview-image-wrap \{\
+      position: relative;\
+      aspect-ratio: 16 / 9;\
+      background: #050508;\
+      overflow: hidden;\
+    \}\
+\
+    .preview-image \{\
+      width: 100%;\
+      height: 100%;\
+      object-fit: cover;\
+      filter: saturate(0.9) contrast(1.05);\
+      opacity: 0.96;\
+    \}\
+\
+    .preview-overlay \{\
+      position: absolute;\
+      inset: 0;\
+      background: linear-gradient(180deg, rgba(5, 5, 8, 0.2), rgba(5, 5, 8, 0.86));\
+      pointer-events: none;\
+    \}\
+\
+    .preview-tooltips \{\
+      position: absolute;\
+      inset: 0;\
+      padding: 0.7rem 0.8rem;\
+      display: flex;\
+      flex-direction: column;\
+      justify-content: flex-end;\
+      gap: 0.35rem;\
+      pointer-events: none;\
+    \}\
+\
+    .tooltip-chip \{\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.35rem;\
+      padding: 0.25rem 0.55rem;\
+      border-radius: 999px;\
+      background: rgba(5, 5, 8, 0.7);\
+      border: 1px solid rgba(255, 255, 255, 0.18);\
+      font-size: 0.7rem;\
+      color: var(--text-secondary);\
+      pointer-events: auto;\
+    \}\
+\
+    .tooltip-chip i \{\
+      font-size: 0.8rem;\
+      color: var(--accent-gold);\
+    \}\
+\
+    /* ---------- Features Grid ---------- */\
+\
+    .features-section \{\
+      background: radial-gradient(circle at bottom right, #191427 0, #050508 58%, #050508 100%);\
+    \}\
+\
+    .features-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 1.25rem;\
+    \}\
+\
+    .feature-card \{\
+      padding: 1.1rem 1rem;\
+      border-radius: var(--radius-md);\
+      background: rgba(15, 15, 26, 0.98);\
+      border: 1px solid rgba(255, 255, 255, 0.06);\
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.4rem;\
+      font-size: 0.88rem;\
+      transition:\
+        transform var(--transition-med),\
+        box-shadow var(--transition-med),\
+        border-color var(--transition-med),\
+        background var(--transition-med);\
+    \}\
+\
+    .feature-card:hover \{\
+      transform: translateY(-4px);\
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.85);\
+      border-color: rgba(255, 255, 255, 0.15);\
+      background: radial-gradient(circle at top, rgba(255, 215, 0, 0.12) 0, #141423 50%, #101017 100%);\
+    \}\
+\
+    .feature-icon \{\
+      width: 28px;\
+      height: 28px;\
+      border-radius: 10px;\
+      display: inline-flex;\
+      align-items: center;\
+      justify-content: center;\
+      background: radial-gradient(circle at 35% 0, #ffd700 0, #ff2a2a 50%, #4512ff 100%);\
+      margin-bottom: 0.4rem;\
+    \}\
+\
+    .feature-icon i \{\
+      font-size: 0.8rem;\
+      color: #050508;\
+    \}\
+\
+    .feature-title \{\
+      font-weight: 600;\
+      font-size: 0.94rem;\
+    \}\
+\
+    .feature-text \{\
+      color: var(--text-secondary);\
+      line-height: 1.5;\
+    \}\
+\
+    /* ---------- Testimonials ---------- */\
+\
+    .testimonials-section \{\
+      padding-top: 4.3rem;\
+      padding-bottom: 4.5rem;\
+    \}\
+\
+    .testimonials-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 1.4rem;\
+    \}\
+\
+    .testimonial-card \{\
+      padding: 1.25rem 1.15rem;\
+      border-radius: var(--radius-md);\
+      background: rgba(15, 15, 23, 0.96);\
+      border: 1px solid rgba(255, 255, 255, 0.06);\
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.9rem;\
+      font-size: 0.88rem;\
+      position: relative;\
+      overflow: hidden;\
+    \}\
+\
+    .testimonial-card::before \{\
+      content: '\'93';\
+      position: absolute;\
+      right: 1rem;\
+      top: 0.6rem;\
+      font-size: 2.8rem;\
+      font-family: 'Georgia', serif;\
+      color: rgba(255, 255, 255, 0.06);\
+    \}\
+\
+    .testimonial-header \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.7rem;\
+    \}\
+\
+    .testimonial-avatar \{\
+      width: 34px;\
+      height: 34px;\
+      border-radius: 999px;\
+      overflow: hidden;\
+      border: 2px solid rgba(255, 255, 255, 0.8);\
+    \}\
+\
+    .testimonial-meta \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.15rem;\
+    \}\
+\
+    .testimonial-name \{\
+      font-size: 0.9rem;\
+      font-weight: 600;\
+    \}\
+\
+    .testimonial-role \{\
+      font-size: 0.76rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .testimonial-body \{\
+      color: var(--text-secondary);\
+      line-height: 1.6;\
+    \}\
+\
+    .testimonial-tag \{\
+      font-size: 0.74rem;\
+      color: var(--accent-gold);\
+      letter-spacing: 0.12em;\
+      text-transform: uppercase;\
+    \}\
+\
+    /* ---------- Pricing ---------- */\
+\
+    .pricing-section \{\
+      background: radial-gradient(circle at top left, #22172d 0, #050508 55%, #050508 100%);\
+    \}\
+\
+    .pricing-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 1.5rem;\
+    \}\
+\
+    .pricing-card \{\
+      position: relative;\
+      padding: 1.4rem 1.2rem 1.3rem;\
+      border-radius: 18px;\
+      background: rgba(15, 15, 24, 0.95);\
+      border: 1px solid rgba(255, 255, 255, 0.08);\
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.75rem;\
+      font-size: 0.9rem;\
+      overflow: hidden;\
+      transition:\
+        transform var(--transition-med),\
+        box-shadow var(--transition-med),\
+        border-color var(--transition-med),\
+        background var(--transition-med);\
+    \}\
+\
+    .pricing-card.featured \{\
+      background: radial-gradient(circle at 0 0, rgba(255, 215, 0, 0.26) 0, #19162a 45%, #111018 100%);\
+      border-color: rgba(255, 215, 0, 0.6);\
+      transform: translateY(-3px);\
+    \}\
+\
+    .pricing-card:hover \{\
+      transform: translateY(-3px);\
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);\
+      border-color: rgba(255, 255, 255, 0.16);\
+    \}\
+\
+    .pricing-label-row \{\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      gap: 0.5rem;\
+    \}\
+\
+    .pricing-name \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: 1.02rem;\
+    \}\
+\
+    .pricing-pill \{\
+      padding: 0.18rem 0.55rem;\
+      border-radius: 999px;\
+      background: rgba(255, 255, 255, 0.06);\
+      border: 1px solid rgba(255, 255, 255, 0.18);\
+      font-size: 0.72rem;\
+      color: var(--text-secondary);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.3rem;\
+    \}\
+\
+    .pricing-pill i \{\
+      color: var(--accent-gold);\
+      font-size: 0.8rem;\
+    \}\
+\
+    .pricing-price \{\
+      font-size: 1.4rem;\
+      font-weight: 700;\
+    \}\
+\
+    .pricing-price span \{\
+      font-size: 0.8rem;\
+      font-weight: 400;\
+      color: var(--text-muted);\
+    \}\
+\
+    .pricing-desc \{\
+      font-size: 0.84rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .pricing-features \{\
+      list-style: none;\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.35rem;\
+      margin: 0.4rem 0 0.6rem;\
+      font-size: 0.8rem;\
+      color: var(--text-secondary);\
+    \}\
+\
+    .pricing-features li \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.4rem;\
+    \}\
+\
+    .pricing-features li i \{\
+      font-size: 0.8rem;\
+      color: #4cf29b;\
+    \}\
+\
+    .pricing-cta \{\
+      margin-top: auto;\
+    \}\
+\
+    .btn-block \{\
+      width: 100%;\
+      justify-content: center;\
+    \}\
+\
+    /* ---------- Final CTA ---------- */\
+\
+    .cta-section \{\
+      padding-top: 4.1rem;\
+      padding-bottom: 4.2rem;\
+    \}\
+\
+    .cta-panel \{\
+      border-radius: 22px;\
+      padding: 2.2rem 2rem;\
+      background: radial-gradient(circle at top left, #ff2a2a 0, #5712ff 45%, #050508 90%);\
+      border: 1px solid rgba(255, 255, 255, 0.12);\
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);\
+      gap: 2.2rem;\
+      align-items: center;\
+    \}\
+\
+    .cta-heading \{\
+      font-family: 'Montserrat', system-ui, sans-serif;\
+      font-size: 1.7rem;\
+      margin-bottom: 0.5rem;\
+    \}\
+\
+    .cta-text \{\
+      color: rgba(255, 255, 255, 0.93);\
+      font-size: 0.96rem;\
+      max-width: 440px;\
+    \}\
+\
+    .cta-social-proof \{\
+      font-size: 0.8rem;\
+      color: rgba(255, 255, 255, 0.86);\
+      margin-top: 0.8rem;\
+      display: flex;\
+      align-items: center;\
+      gap: 0.5rem;\
+      flex-wrap: wrap;\
+    \}\
+\
+    .cta-badge \{\
+      padding: 0.18rem 0.6rem;\
+      border-radius: 999px;\
+      border: 1px solid rgba(255, 255, 255, 0.6);\
+      font-size: 0.72rem;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.4rem;\
+      background: rgba(5, 5, 8, 0.15);\
+    \}\
+\
+    .cta-badge i \{\
+      color: var(--accent-gold);\
+    \}\
+\
+    .cta-form-wrap \{\
+      background: rgba(5, 5, 8, 0.85);\
+      padding: 1.1rem 1.1rem 1rem;\
+      border-radius: 16px;\
+      border: 1px solid rgba(255, 255, 255, 0.26);\
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);\
+    \}\
+\
+    .cta-form-label \{\
+      font-size: 0.78rem;\
+      letter-spacing: 0.16em;\
+      text-transform: uppercase;\
+      color: var(--text-muted);\
+      margin-bottom: 0.4rem;\
+    \}\
+\
+    .cta-form \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.6rem;\
+    \}\
+\
+    .field \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.25rem;\
+      font-size: 0.8rem;\
+    \}\
+\
+    .field label \{\
+      color: var(--text-secondary);\
+    \}\
+\
+    .field input \{\
+      border-radius: 999px;\
+      border: 1px solid rgba(255, 255, 255, 0.26);\
+      background: rgba(5, 5, 8, 0.9);\
+      padding: 0.55rem 0.7rem;\
+      font-size: 0.86rem;\
+      color: var(--text-primary);\
+      outline: none;\
+      transition:\
+        border-color var(--transition-fast),\
+        box-shadow var(--transition-fast),\
+        background var(--transition-fast);\
+    \}\
+\
+    .field input::placeholder \{\
+      color: var(--text-muted);\
+    \}\
+\
+    .field input:focus \{\
+      border-color: rgba(255, 215, 0, 0.9);\
+      box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.7);\
+      background: rgba(5, 5, 8, 1);\
+    \}\
+\
+    .field.error input \{\
+      border-color: #ff7b7b;\
+      box-shadow: 0 0 0 1px rgba(255, 123, 123, 0.6);\
+    \}\
+\
+    .field-error-text \{\
+      font-size: 0.72rem;\
+      color: #ff9c9c;\
+    \}\
+\
+    .cta-note \{\
+      font-size: 0.75rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .cta-success \{\
+      margin-top: 0.5rem;\
+      font-size: 0.8rem;\
+      color: #4cf29b;\
+      display: none;\
+    \}\
+\
+    .cta-success.visible \{\
+      display: block;\
+    \}\
+\
+    /* ---------- Footer ---------- */\
+\
+    footer \{\
+      border-top: 1px solid rgba(255, 255, 255, 0.06);\
+      background: #050508;\
+      padding: 2rem 0 1.5rem;\
+      margin-top: auto;\
+    \}\
+\
+    .footer-grid \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));\
+      gap: 1.8rem;\
+      font-size: 0.84rem;\
+    \}\
+\
+    .footer-logo-row \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.75rem;\
+      margin-bottom: 0.6rem;\
+    \}\
+\
+    .footer-logo-tagline \{\
+      color: var(--text-secondary);\
+      font-size: 0.78rem;\
+      max-width: 260px;\
+    \}\
+\
+    .footer-heading \{\
+      font-size: 0.86rem;\
+      font-weight: 600;\
+      margin-bottom: 0.6rem;\
+    \}\
+\
+    .footer-links \{\
+      list-style: none;\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.28rem;\
+      color: var(--text-muted);\
+    \}\
+\
+    .footer-links a:hover \{\
+      color: var(--text-primary);\
+    \}\
+\
+    .footer-social \{\
+      display: flex;\
+      gap: 0.5rem;\
+      margin-top: 0.6rem;\
+    \}\
+\
+    .social-icon \{\
+      width: 28px;\
+      height: 28px;\
+      border-radius: 999px;\
+      border: 1px solid rgba(255, 255, 255, 0.28);\
+      display: inline-flex;\
+      align-items: center;\
+      justify-content: center;\
+      font-size: 0.9rem;\
+      color: var(--text-secondary);\
+      transition:\
+        background var(--transition-fast),\
+        border-color var(--transition-fast),\
+        color var(--transition-fast),\
+        transform var(--transition-fast);\
+    \}\
+\
+    .social-icon:hover \{\
+      background: rgba(255, 255, 255, 0.1);\
+      border-color: rgba(255, 255, 255, 0.7);\
+      color: var(--text-primary);\
+      transform: translateY(-1px);\
+    \}\
+\
+    .footer-bottom \{\
+      margin-top: 1.7rem;\
+      border-top: 1px solid rgba(255, 255, 255, 0.06);\
+      padding-top: 0.9rem;\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      gap: 0.75rem;\
+      font-size: 0.75rem;\
+      color: var(--text-muted);\
+      flex-wrap: wrap;\
+    \}\
+\
+    .footer-bottom a \{\
+      color: var(--text-muted);\
+    \}\
+\
+    .footer-bottom a:hover \{\
+      color: var(--text-primary);\
+    \}\
+\
+    /* ---------- Animations on Load ---------- */\
+\
+    .fade-in \{\
+      opacity: 0;\
+      transform: translateY(8px);\
+      transition:\
+        opacity 0.5s ease-out,\
+        transform 0.5s ease-out;\
+    \}\
+\
+    .fade-in.visible \{\
+      opacity: 1;\
+      transform: translateY(0);\
+    \}\
+\
+    /* ---------- Responsive ---------- */\
+\
+    @media (max-width: 1024px) \{\
+      .hero-grid \{\
+        grid-template-columns: minmax(0, 1.1fr);\
+      \}\
+\
+      .platform-layout \{\
+        grid-template-columns: minmax(0, 1fr);\
+      \}\
+\
+      .cta-panel \{\
+        grid-template-columns: minmax(0, 1fr);\
+      \}\
+\
+      .footer-grid \{\
+        grid-template-columns: repeat(2, minmax(0, 1fr));\
+      \}\
+    \}\
+\
+    @media (max-width: 880px) \{\
+      .nav-links,\
+      .nav-cta \{\
+        display: none;\
+      \}\
+\
+      .nav-hamburger \{\
+        display: inline-flex;\
+      \}\
+\
+      .value-grid \{\
+        grid-template-columns: repeat(2, minmax(0, 1fr));\
+      \}\
+\
+      .features-grid \{\
+        grid-template-columns: repeat(2, minmax(0, 1fr));\
+      \}\
+\
+      .pricing-grid,\
+      .testimonials-grid \{\
+        grid-template-columns: repeat(2, minmax(0, 1fr));\
+      \}\
+\
+      .cta-panel \{\
+        padding: 1.8rem 1.4rem;\
+      \}\
+    \}\
+\
+    @media (max-width: 680px) \{\
+      .hero \{\
+        padding-top: 2.8rem;\
+      \}\
+\
+      section \{\
+        padding: 3.5rem 0;\
+      \}\
+\
+      .value-grid,\
+      .features-grid,\
+      .pricing-grid,\
+      .testimonials-grid,\
+      .footer-grid \{\
+        grid-template-columns: minmax(0, 1fr);\
+      \}\
+\
+      .hero-cta-row \{\
+        flex-direction: column;\
+        align-items: stretch;\
+      \}\
+\
+      .hero-panel \{\
+        margin-top: 0.8rem;\
+      \}\
+\
+      .cta-panel \{\
+        border-radius: 18px;\
+      \}\
+\
+      .cta-form-wrap \{\
+        padding: 1rem 0.9rem;\
+      \}\
+\
+      .inner-width \{\
+        padding: 0 1.1rem;\
+      \}\
+\
+      .footer-bottom \{\
+        flex-direction: column;\
+        align-items: flex-start;\
+      \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="page-wrap">\
+    <!-- --------------------------------\
+         Navigation\
+    ----------------------------------->\
+    <header>\
+      <div class="inner-width nav">\
+        <div class="nav-left">\
+          <div class="logo-mark">\
+            <i class="fa-solid fa-music"></i>\
+          </div>\
+          <div class="logo-text">\
+            <div class="logo-title">Mangu Records</div>\
+            <div class="logo-tagline">Artist-first label intelligence platform</div>\
+          </div>\
+        </div>\
+\
+        <nav class="nav-links" aria-label="Main navigation">\
+          <a href="#value">Who it\'92s for</a>\
+          <a href="#platform">Platform</a>\
+          <a href="#features">Features</a>\
+          <a href="#pricing">Pricing</a>\
+          <a href="#testimonials">Stories</a>\
+        </nav>\
+\
+        <div class="nav-cta">\
+          <button class="btn btn-ghost" type="button">\
+            <i class="fa-regular fa-circle-play"></i>\
+            Live demo\
+          </button>\
+          <button class="btn btn-outline" type="button">\
+            <i class="fa-regular fa-user"></i>\
+            Login\
+          </button>\
+        </div>\
+\
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">\
+          <span></span>\
+        </button>\
+      </div>\
+\
+      <!-- Mobile menu -->\
+      <div class="nav-menu-mobile" id="mobileMenu">\
+        <a href="#value">Who it\'92s for</a>\
+        <a href="#platform">Platform</a>\
+        <a href="#features">Features</a>\
+        <a href="#pricing">Pricing</a>\
+        <a href="#testimonials">Stories</a>\
+        <div class="mobile-cta-row">\
+          <button class="btn btn-outline btn-block" type="button">\
+            <i class="fa-regular fa-user"></i>\
+            Login\
+          </button>\
+          <button class="btn btn-ghost btn-block" type="button">\
+            <i class="fa-regular fa-circle-play"></i>\
+            Demo\
+          </button>\
+        </div>\
+      </div>\
+    </header>\
+\
+    <!-- --------------------------------\
+         Hero\
+    ----------------------------------->\
+    <main>\
+      <section class="hero">\
+        <div class="inner-width hero-grid fade-in">\
+          <div>\
+            <div class="hero-kicker-pill">\
+              <span class="icon">\
+                <i class="fa-solid fa-wave-square"></i>\
+              </span>\
+              <span class="text">Artist empowerment \'b7 Label intelligence \'b7 Fan devotion</span>\
+            </div>\
+\
+            <h1 class="hero-title">\
+              Your Music Career,\
+              <span class="highlight">Amplified</span>\
+            </h1>\
+\
+            <p class="hero-subtitle">\
+              Mangu Records Platform is the all-in-one command center for\
+              <strong>artists</strong>, <strong>labels</strong>, and\
+              <strong>superfans</strong> \'97 combining career tools, streaming intelligence, rights operations,\
+              and fan engagement into a single, modern workspace.\
+            </p>\
+\
+            <div class="hero-cta-row">\
+              <button class="btn btn-primary" type="button">\
+                <i class="fa-solid fa-headphones"></i>\
+                Artists: Start Your Journey\
+              </button>\
+              <button class="btn btn-outline" type="button">\
+                <i class="fa-solid fa-building"></i>\
+                Label Login\
+              </button>\
+              <button class="btn btn-ghost" type="button">\
+                <i class="fa-regular fa-circle-play"></i>\
+                Explore Demo\
+              </button>\
+            </div>\
+\
+            <div class="hero-meta-row">\
+              <div class="stat">\
+                <i class="fa-solid fa-chart-line"></i>\
+                <span><strong>Real-time</strong> streaming & revenue data</span>\
+              </div>\
+              <span class="dot"></span>\
+              <div class="stat">\
+                <i class="fa-solid fa-user-group"></i>\
+                <span><strong>Built for</strong> artists, labels & fans</span>\
+              </div>\
+            </div>\
+          </div>\
+\
+          <!-- Hero visualization -->\
+          <div class="hero-visual-wrap">\
+            <div class="hero-glow"></div>\
+            <div class="hero-panel">\
+              <div class="hero-panel-top">\
+                <div class="hero-panel-user">\
+                  <div class="avatar" aria-hidden="true"></div>\
+                  <div class="hero-panel-user-info">\
+                    <div class="hero-panel-user-name">Nova Mangu</div>\
+                    <div class="hero-panel-user-role">Independent artist \'b7 Global catalog</div>\
+                  </div>\
+                </div>\
+                <div class="hero-panel-badges">\
+                  <div class="hero-panel-badge">\
+                    <i class="fa-solid fa-play"></i>\
+                    1.2M monthly streams\
+                  </div>\
+                  <div class="hero-panel-badge">\
+                    <i class="fa-solid fa-star"></i>\
+                    Top 100 emerging\
+                  </div>\
+                </div>\
+              </div>\
+\
+              <div class="hero-panel-waveform" aria-hidden="true">\
+                <div class="wave-row">\
+                  <!-- Just a bunch of bars with varying classes -->\
+                  <div class="wave-bar wavebar-3"></div>\
+                  <div class="wave-bar wavebar-1"></div>\
+                  <div class="wave-bar wavebar-4"></div>\
+                  <div class="wave-bar wavebar-2"></div>\
+                  <div class="wave-bar wavebar-5"></div>\
+                  <div class="wave-bar wavebar-3"></div>\
+                  <div class="wave-bar wavebar-1"></div>\
+                  <div class="wave-bar wavebar-4"></div>\
+                  <div class="wave-bar wavebar-2"></div>\
+                  <div class="wave-bar wavebar-5"></div>\
+                  <div class="wave-bar wavebar-3"></div>\
+                  <div class="wave-bar wavebar-1"></div>\
+                  <div class="wave-bar wavebar-4"></div>\
+                  <div class="wave-bar wavebar-2"></div>\
+                  <div class="wave-bar wavebar-5"></div>\
+                  <div class="wave-bar wavebar-3"></div>\
+                  <div class="wave-bar wavebar-1"></div>\
+                </div>\
+                <div class="wave-label-row">\
+                  <span>Live listening session \'b7 <strong>Brooklyn</strong></span>\
+                  <span><i class="fa-solid fa-broadcast-tower"></i> 2,384 fans tuned in</span>\
+                </div>\
+              </div>\
+\
+              <div class="hero-panel-metrics">\
+                <div class="metric-card">\
+                  <div class="metric-label">Streaming revenue</div>\
+                  <div class="metric-value">$12,430</div>\
+                  <div class="metric-trend">\
+                    <i class="fa-solid fa-arrow-trend-up"></i>\
+                    +18% vs last release\
+                  </div>\
+                </div>\
+                <div class="metric-card">\
+                  <div class="metric-label">Save rate</div>\
+                  <div class="metric-value">41%</div>\
+                  <div class="metric-trend">\
+                    <i class="fa-solid fa-heart"></i>\
+                    Fan favorite\
+                  </div>\
+                </div>\
+                <div class="metric-card">\
+                  <div class="metric-label">Superfans</div>\
+                  <div class="metric-value">832</div>\
+                  <div class="metric-trend">\
+                    <i class="fa-solid fa-user-plus"></i>\
+                    New tier signups\
+                  </div>\
+                </div>\
+              </div>\
+\
+              <div class="hero-panel-footer">\
+                <span>\
+                  Drop new release \'b7\
+                  <strong>Schedule campaign</strong>\
+                </span>\
+                <span class="pill">\
+                  <i class="fa-solid fa-music"></i>\
+                  Synced to Mangu Records Platform\
+                </span>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Value Proposition \'96 Artists / Labels / Fans\
+      ----------------------------------->\
+      <section id="value" class="value-section">\
+        <div class="inner-width fade-in">\
+          <div class="section-header">\
+            <div class="section-kicker">Who we serve</div>\
+            <h2 class="section-title">One platform. Three audiences. Shared momentum.</h2>\
+            <p class="section-subtitle">\
+              Mangu Records Platform aligns artists, label teams, and superfans around a single source of truth \'97\
+              from release planning to real-time fan response.\
+            </p>\
+          </div>\
+\
+          <div class="value-grid">\
+            <!-- Artists card -->\
+            <article class="value-card">\
+              <div class="value-icon">\
+                <i class="fa-solid fa-microphone-lines"></i>\
+              </div>\
+              <h3 class="value-title">For Artists</h3>\
+              <p class="value-description">\
+                Grow your career with a live view of what\'92s working \'97 across every DSP, territory, and campaign.\
+                Turn data into better creative and release decisions.\
+              </p>\
+              <ul class="value-features">\
+                <li>Analytics Dashboard</li>\
+                <li>Royalty Tracking</li>\
+                <li>Fan Engagement</li>\
+              </ul>\
+            </article>\
+\
+            <!-- Labels card -->\
+            <article class="value-card">\
+              <div class="value-icon">\
+                <i class="fa-solid fa-building-columns"></i>\
+              </div>\
+              <h3 class="value-title">For Labels</h3>\
+              <p class="value-description">\
+                Run a modern label like a product team. Centralize rosters, pitching, rights, and reporting in\
+                one calm, collaborative workspace.\
+              </p>\
+              <ul class="value-features">\
+                <li>Roster Management</li>\
+                <li>Distribution Tools</li>\
+                <li>Rights Management</li>\
+              </ul>\
+            </article>\
+\
+            <!-- Fans card -->\
+            <article class="value-card">\
+              <div class="value-icon">\
+                <i class="fa-solid fa-heart"></i>\
+              </div>\
+              <h3 class="value-title">For Fans</h3>\
+              <p class="value-description">\
+                Superfans become stakeholders. Unlock gated releases, private listening sessions, and direct\
+                support that actually reaches the artists they love.\
+              </p>\
+              <ul class="value-features">\
+                <li>Exclusive Content</li>\
+                <li>Early Access</li>\
+                <li>Direct Artist Support</li>\
+              </ul>\
+            </article>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Platform Preview\
+      ----------------------------------->\
+      <section id="platform" class="platform-section">\
+        <div class="inner-width fade-in">\
+          <div class="section-header">\
+            <div class="section-kicker">Platform preview</div>\
+            <h2 class="section-title">A studio-grade control room for your catalog</h2>\
+            <p class="section-subtitle">\
+              From first demo to global catalog, Mangu Records Platform gives you a mission control view of\
+              performance, rights, and audience \'97 with tools tuned for the way the music industry actually works.\
+            </p>\
+          </div>\
+\
+          <div class="platform-layout">\
+            <div class="platform-copy">\
+              <p>\
+                See real-time streaming and revenue data, track every master and publishing share, coordinate\
+                release campaigns, and keep artists, product managers, and marketers on the same page without\
+                email chaos.\
+              </p>\
+              <p>\
+                Built for modern labels and teams who think in catalogs, story arcs, and fan journeys \'97 not just\
+                isolated singles.\
+              </p>\
+\
+              <ul>\
+                <li>\
+                  <i class="fa-solid fa-chart-pie"></i>\
+                  Deep analytics by track, playlist, territory & partner\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-diagram-project"></i>\
+                  Structured release workflows and approvals\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-users-gear"></i>\
+                  Label workspaces with role-based access control\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-crown"></i>\
+                  Fan membership tiers with direct revenue share\
+                </li>\
+              </ul>\
+\
+              <div class="tabs" aria-label="Platform views">\
+                <button class="tab-btn active" data-tab="analytics" type="button">\
+                  <i class="fa-solid fa-chart-line"></i>\
+                  Artist Analytics Dashboard\
+                </button>\
+                <button class="tab-btn" data-tab="releases" type="button">\
+                  <i class="fa-solid fa-record-vinyl"></i>\
+                  Release Management Console\
+                </button>\
+                <button class="tab-btn" data-tab="fans" type="button">\
+                  <i class="fa-solid fa-users"></i>\
+                  Fan Engagement Portal\
+                </button>\
+              </div>\
+            </div>\
+\
+            <div class="preview-card" aria-label="Platform preview">\
+              <div class="preview-toolbar">\
+                <div class="preview-dots">\
+                  <span class="preview-dot"></span>\
+                  <span class="preview-dot"></span>\
+                  <span class="preview-dot"></span>\
+                </div>\
+                <div>Mangu Dashboard \'b7 Nova Mangu</div>\
+                <div class="preview-tag">\
+                  <i class="fa-solid fa-music"></i>\
+                  Realtime session\
+                </div>\
+              </div>\
+\
+              <div class="preview-content">\
+                <!-- Analytics tab -->\
+                <div class="tab-panel active" id="tab-analytics">\
+                  <div class="preview-image-wrap">\
+                    <img\
+                      class="preview-image"\
+                      src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80"\
+                      alt="Music analytics dashboard preview with charts and graphs"\
+                    />\
+                    <div class="preview-overlay"></div>\
+                    <div class="preview-tooltips">\
+                      <div class="tooltip-chip">\
+                        <i class="fa-solid fa-chart-column"></i>\
+                        Track-level streaming graphs by DSP & region\
+                      </div>\
+                      <div class="tooltip-chip">\
+                        <i class="fa-solid fa-sack-dollar"></i>\
+                        Transparent royalty pipeline from stream to payout\
+                      </div>\
+                    </div>\
+                  </div>\
+                </div>\
+\
+                <!-- Releases tab -->\
+                <div class="tab-panel" id="tab-releases">\
+                  <div class="preview-image-wrap">\
+                    <img\
+                      class="preview-image"\
+                      src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1200&q=80"\
+                      alt="Studio console with music producer"\
+                    />\
+                    <div class="preview-overlay"></div>\
+                    <div class="preview-tooltips">\
+                      <div class="tooltip-chip">\
+                        <i class="fa-solid fa-calendar-check"></i>\
+                        Timeline view of pre-save, launch & rollout\
+                      </div>\
+                      <div class="tooltip-chip">\
+                        <i class="fa-regular fa-file-audio"></i>\
+                        Asset approvals, splits, and metadata in one place\
+                      </div>\
+                    </div>\
+                  </div>\
+                </div>\
+\
+                <!-- Fans tab -->\
+                <div class="tab-panel" id="tab-fans">\
+                  <div class="preview-image-wrap">\
+                    <img\
+                      class="preview-image"\
+                      src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=1200&q=80"\
+                      alt="Fans at a concert cheering in front of a stage"\
+                    />\
+                    <div class="preview-overlay"></div>\
+                    <div class="preview-tooltips">\
+                      <div class="tooltip-chip">\
+                        <i class="fa-solid fa-people-group"></i>\
+                        Tiered memberships with gated drops & livestreams\
+                      </div>\
+                      <div class="tooltip-chip">\
+                        <i class="fa-solid fa-paper-plane"></i>\
+                        Targeted fan messaging by segment & location\
+                      </div>\
+                    </div>\
+                  </div>\
+                </div>\
+              </div>\
+              <div style="padding: 0.65rem 0.2rem 0; font-size: 0.78rem; color: var(--text-muted);">\
+                Hover, click and explore different views \'97 the live app feels like a streaming service for your\
+                backend.\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Features Grid\
+      ----------------------------------->\
+      <section id="features" class="features-section">\
+        <div class="inner-width fade-in">\
+          <div class="section-header">\
+            <div class="section-kicker">Core capabilities</div>\
+            <h2 class="section-title">Everything your label stack has been missing</h2>\
+            <p class="section-subtitle">\
+              Replace spreadsheet chaos and patchwork tools with a single platform that\'92s tuned to the realities\
+              of streaming-era music.\
+            </p>\
+          </div>\
+\
+          <div class="features-grid">\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-wave-square"></i>\
+              </div>\
+              <h3 class="feature-title">Real-time Streaming Analytics</h3>\
+              <p class="feature-text">\
+                Monitor sessions, skip rate, saves, and playlist adds in real time across major DSPs. See exactly\
+                when a track starts to move and where to double down.\
+              </p>\
+            </article>\
+\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-globe"></i>\
+              </div>\
+              <h3 class="feature-title">Multi-platform Distribution</h3>\
+              <p class="feature-text">\
+                Keep every release aligned across DSPs, social platforms, and UGC networks. Push metadata updates\
+                once and sync everywhere.\
+              </p>\
+            </article>\
+\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-scale-balanced"></i>\
+              </div>\
+              <h3 class="feature-title">Transparent Royalty Tracking</h3>\
+              <p class="feature-text">\
+                From stream to statement to payout \'97 see every step. Configure splits, recoupment, and advances,\
+                then generate artist-friendly royalty breakdowns.\
+              </p>\
+            </article>\
+\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-crown"></i>\
+              </div>\
+              <h3 class="feature-title">Fan Membership Tiers</h3>\
+              <p class="feature-text">\
+                Launch memberships with exclusive drops, listening parties, and digital collectibles. Turn superfans\
+                into a sustainable revenue line.\
+              </p>\
+            </article>\
+\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-people-arrows"></i>\
+              </div>\
+              <h3 class="feature-title">Collaboration Workspace</h3>\
+              <p class="feature-text">\
+                Keep A&R, marketing, legal, and finance aligned around shared boards, tasks, and comment threads \'97\
+                right next to the data they need.\
+              </p>\
+            </article>\
+\
+            <article class="feature-card">\
+              <div class="feature-icon">\
+                <i class="fa-solid fa-bullhorn"></i>\
+              </div>\
+              <h3 class="feature-title">Content Marketing Tools</h3>\
+              <p class="feature-text">\
+                Create smart pre-save pages, link-in-bios, and recap snapshots pulled directly from your analytics.\
+                Export campaigns that feel like EPKs from the future.\
+              </p>\
+            </article>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Testimonials\
+      ----------------------------------->\
+      <section id="testimonials" class="testimonials-section">\
+        <div class="inner-width fade-in">\
+          <div class="section-header">\
+            <div class="section-kicker">In their words</div>\
+            <h2 class="section-title">Built with artists, labels, and fans in the loop</h2>\
+            <p class="section-subtitle">\
+              Mangu Records Platform is shaped with the people who live in release cycles, tour schedules, and\
+              late-night session notes.\
+            </p>\
+          </div>\
+\
+          <div class="testimonials-grid">\
+            <!-- Independent Artist -->\
+            <article class="testimonial-card">\
+              <div class="testimonial-header">\
+                <div class="testimonial-avatar">\
+                  <img\
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=200&q=80"\
+                    alt="Portrait of an independent artist"\
+                  />\
+                </div>\
+                <div class="testimonial-meta">\
+                  <div class="testimonial-name">Rio Vega</div>\
+                  <div class="testimonial-role">Independent Artist \'b7 Alt-R&B</div>\
+                </div>\
+              </div>\
+              <div class="testimonial-body">\
+                \'93Before Mangu, I was guessing which songs to push. Now I see exactly where tracks are heating up\
+                and what content actually moves my fans. It feels like having a product team behind my project.\'94\
+              </div>\
+              <div class="testimonial-tag">Independent artist</div>\
+            </article>\
+\
+            <!-- Label Manager -->\
+            <article class="testimonial-card">\
+              <div class="testimonial-header">\
+                <div class="testimonial-avatar">\
+                  <img\
+                    src="https://images.unsplash.com/photo-1528419369150-76c2e1ada29d?auto=format&fit=crop&w=200&q=80"\
+                    alt="Portrait of a label manager"\
+                  />\
+                </div>\
+                <div class="testimonial-meta">\
+                  <div class="testimonial-name">Amira Cole</div>\
+                  <div class="testimonial-role">Label Manager \'b7 Boutique imprint</div>\
+                </div>\
+              </div>\
+              <div class="testimonial-body">\
+                \'93We used to wrangle five tools and too many spreadsheets. Now roster, rights, releases, and\
+                reporting live in one place. Our artists feel taken care of and our finance team finally trusts the\
+                numbers.\'94\
+              </div>\
+              <div class="testimonial-tag">Label manager</div>\
+            </article>\
+\
+            <!-- Music Superfan -->\
+            <article class="testimonial-card">\
+              <div class="testimonial-header">\
+                <div class="testimonial-avatar">\
+                  <img\
+                    src="https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?auto=format&fit=crop&w=200&q=80"\
+                    alt="Portrait of a music superfan"\
+                  />\
+                </div>\
+                <div class="testimonial-meta">\
+                  <div class="testimonial-name">Jalen Cruz</div>\
+                  <div class="testimonial-role">Music Superfan \'b7 Playlist curator</div>\
+                </div>\
+              </div>\
+              <div class="testimonial-body">\
+                \'93Being a member means I get early access drops, private listening rooms, and I know more of my\
+                support actually reaches the artists. It feels like I\'92m part of the team, not just a listener.\'94\
+              </div>\
+              <div class="testimonial-tag">Music superfan</div>\
+            </article>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Pricing\
+      ----------------------------------->\
+      <section id="pricing" class="pricing-section">\
+        <div class="inner-width fade-in">\
+          <div class="section-header">\
+            <div class="section-kicker">Pricing</div>\
+            <h2 class="section-title">Find your entry point, then scale with your catalog</h2>\
+            <p class="section-subtitle">\
+              Start as a single artist, grow to a label, or invite your whole roster. Plans are designed for\
+              long-term alignment, not surprise fees.\
+            </p>\
+          </div>\
+\
+          <div class="pricing-grid">\
+            <!-- Free tier -->\
+            <article class="pricing-card">\
+              <div class="pricing-label-row">\
+                <h3 class="pricing-name">Free Tier</h3>\
+                <span class="pricing-pill">\
+                  <i class="fa-solid fa-seedling"></i>\
+                  Emerging artists\
+                </span>\
+              </div>\
+              <div class="pricing-price">\
+                $0\
+                <span>/month</span>\
+              </div>\
+              <p class="pricing-desc">\
+                Ideal for artists testing the waters with their first releases and early fanbase.\
+              </p>\
+              <ul class="pricing-features">\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Core streaming analytics dashboard\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Up to 3 active releases\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Basic fan list & campaign links\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Monthly royalty summary reports\
+                </li>\
+              </ul>\
+              <div class="pricing-cta">\
+                <button class="btn btn-outline btn-block" type="button">\
+                  Get started free\
+                </button>\
+              </div>\
+            </article>\
+\
+            <!-- Pro tier -->\
+            <article class="pricing-card featured">\
+              <div class="pricing-label-row">\
+                <h3 class="pricing-name">Pro Tier</h3>\
+                <span class="pricing-pill">\
+                  <i class="fa-solid fa-star"></i>\
+                  For serious artists\
+                </span>\
+              </div>\
+              <div class="pricing-price">\
+                $29\
+                <span>/month</span>\
+              </div>\
+              <p class="pricing-desc">\
+                For working artists, managers, and indie teams ready to treat their catalog like a business.\
+              </p>\
+              <ul class="pricing-features">\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Unlimited releases & advanced dashboards\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Full royalty tracking & exportable statements\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Fan membership tiers & gated content\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Release planner with campaign templates\
+                </li>\
+              </ul>\
+              <div class="pricing-cta">\
+                <button class="btn btn-primary btn-block" type="button">\
+                  Upgrade to Pro\
+                </button>\
+              </div>\
+            </article>\
+\
+            <!-- Label tier -->\
+            <article class="pricing-card">\
+              <div class="pricing-label-row">\
+                <h3 class="pricing-name">Label Tier</h3>\
+                <span class="pricing-pill">\
+                  <i class="fa-solid fa-briefcase"></i>\
+                  For labels & collectives\
+                </span>\
+              </div>\
+              <div class="pricing-price">\
+                Custom\
+                <span>pricing</span>\
+              </div>\
+              <p class="pricing-desc">\
+                Built for labels, distributors, and management houses running multi-artist rosters and complex\
+                deals.\
+              </p>\
+              <ul class="pricing-features">\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Multi-artist workspaces & role-based access\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Advanced rights, splits & recoupment logic\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  API access & data exports to your BI stack\
+                </li>\
+                <li>\
+                  <i class="fa-solid fa-check"></i>\
+                  Dedicated success team & onboarding\
+                </li>\
+              </ul>\
+              <div class="pricing-cta">\
+                <button class="btn btn-outline btn-block" type="button">\
+                  Contact sales\
+                </button>\
+              </div>\
+            </article>\
+          </div>\
+        </div>\
+      </section>\
+\
+      <!-- --------------------------------\
+           Final CTA\
+      ----------------------------------->\
+      <section class="cta-section">\
+        <div class="inner-width fade-in">\
+          <div class="cta-panel">\
+            <div>\
+              <h2 class="cta-heading">Ready to transform your music career?</h2>\
+              <p class="cta-text">\
+                Join the early access wave of artists, label teams, and superfans using Mangu Records Platform to\
+                turn streams into sustainable stories.\
+              </p>\
+              <div class="cta-social-proof">\
+                <span>\
+                  <strong>Join 500+ artists</strong> already on our waitlist.\
+                </span>\
+                <span class="cta-badge">\
+                  <i class="fa-solid fa-music"></i>\
+                  Priority invites go to active catalog owners.\
+                </span>\
+              </div>\
+            </div>\
+\
+            <div class="cta-form-wrap">\
+              <div class="cta-form-label">Early access signup</div>\
+              <form id="earlyAccessForm" class="cta-form" novalidate>\
+                <div class="field" id="fieldEmail">\
+                  <label for="email">Work or artist email</label>\
+                  <input\
+                    type="email"\
+                    id="email"\
+                    name="email"\
+                    placeholder="you@label.co or you@artist.com"\
+                    required\
+                  />\
+                  <div class="field-error-text" id="emailError" aria-live="polite"></div>\
+                </div>\
+                <div class="field">\
+                  <label for="role">I\'92m primarily a(n)</label>\
+                  <input\
+                    type="text"\
+                    id="role"\
+                    name="role"\
+                    placeholder="Artist, label manager, fan, manager, etc."\
+                  />\
+                </div>\
+                <button class="btn btn-primary btn-block" type="submit">\
+                  Request Early Access\
+                </button>\
+                <div class="cta-note">\
+                  No spam, ever. We\'92ll only reach out with launch details and a chance to help shape the roadmap.\
+                </div>\
+                <div class="cta-success" id="successMessage">\
+                  Thanks for signing up \'97 we\'92ll be in touch before public launch.\
+                </div>\
+              </form>\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+    </main>\
+\
+    <!-- --------------------------------\
+         Footer\
+    ----------------------------------->\
+    <footer>\
+      <div class="inner-width">\
+        <div class="footer-grid">\
+          <div>\
+            <div class="footer-logo-row">\
+              <div class="logo-mark">\
+                <i class="fa-solid fa-music"></i>\
+              </div>\
+              <div class="logo-text">\
+                <div class="logo-title">Mangu Records</div>\
+                <div class="logo-tagline">Platform</div>\
+              </div>\
+            </div>\
+            <p class="footer-logo-tagline">\
+              A modern record label operating system for artists, teams, and superfans who treat releases like\
+              product launches.\
+            </p>\
+            <div class="footer-social">\
+              <a href="#" class="social-icon" aria-label="Visit us on X">\
+                <i class="fa-brands fa-x-twitter"></i>\
+              </a>\
+              <a href="#" class="social-icon" aria-label="Visit us on Instagram">\
+                <i class="fa-brands fa-instagram"></i>\
+              </a>\
+              <a href="#" class="social-icon" aria-label="Visit us on LinkedIn">\
+                <i class="fa-brands fa-linkedin-in"></i>\
+              </a>\
+              <a href="#" class="social-icon" aria-label="Visit us on YouTube">\
+                <i class="fa-brands fa-youtube"></i>\
+              </a>\
+            </div>\
+          </div>\
+\
+          <div>\
+            <div class="footer-heading">Product</div>\
+            <ul class="footer-links">\
+              <li><a href="#platform">Platform overview</a></li>\
+              <li><a href="#features">Features</a></li>\
+              <li><a href="#pricing">Pricing</a></li>\
+              <li><a href="#testimonials">Customer stories</a></li>\
+            </ul>\
+          </div>\
+\
+          <div>\
+            <div class="footer-heading">Use cases</div>\
+            <ul class="footer-links">\
+              <li><a href="#value">For independent artists</a></li>\
+              <li><a href="#value">For boutique labels</a></li>\
+              <li><a href="#value">For superfans & communities</a></li>\
+              <li><a href="#features">Data & BI teams</a></li>\
+            </ul>\
+          </div>\
+\
+          <div>\
+            <div class="footer-heading">Contact</div>\
+            <ul class="footer-links">\
+              <li><a href="mailto:hello@mangu.records">hello@mangu.records</a></li>\
+              <li><a href="#">Partnerships</a></li>\
+              <li><a href="#">Press & media</a></li>\
+              <li><a href="#">Legal & terms</a></li>\
+            </ul>\
+          </div>\
+        </div>\
+\
+        <div class="footer-bottom">\
+          <span>\'a9 <span id="year"></span> Mangu Records Platform. All rights reserved.</span>\
+          <span>\
+            Built for the streaming era \'b7\
+            <a href="#hero">Back to top</a>\
+          </span>\
+        </div>\
+      </div>\
+    </footer>\
+  </div>\
+\
+  <script>\
+    // Smooth scroll for nav links (works with default CSS scroll-behavior)\
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => \{\
+      anchor.addEventListener('click', function (e) \{\
+        const targetId = this.getAttribute('href').slice(1);\
+        if (!targetId) return;\
+        const targetEl = document.getElementById(targetId);\
+        if (targetEl) \{\
+          e.preventDefault();\
+          targetEl.scrollIntoView(\{ behavior: 'smooth' \});\
+\
+          // Close mobile menu on navigation\
+          mobileMenu.classList.remove('open');\
+          hamburger.classList.remove('active');\
+        \}\
+      \});\
+    \});\
+\
+    // Mobile menu toggle\
+    const hamburger = document.getElementById('hamburger');\
+    const mobileMenu = document.getElementById('mobileMenu');\
+\
+    if (hamburger && mobileMenu) \{\
+      hamburger.addEventListener('click', () => \{\
+        hamburger.classList.toggle('active');\
+        const isOpen = mobileMenu.style.display === 'flex';\
+        mobileMenu.style.display = isOpen ? 'none' : 'flex';\
+      \});\
+    \}\
+\
+    // Tabs for platform preview\
+    const tabButtons = document.querySelectorAll('.tab-btn');\
+    const tabPanels = document.querySelectorAll('.tab-panel');\
+\
+    tabButtons.forEach((btn) => \{\
+      btn.addEventListener('click', () => \{\
+        const tab = btn.getAttribute('data-tab');\
+\
+        tabButtons.forEach((b) => b.classList.remove('active'));\
+        btn.classList.add('active');\
+\
+        tabPanels.forEach((panel) => \{\
+          panel.classList.toggle('active', panel.id === 'tab-' + tab);\
+        \});\
+      \});\
+    \});\
+\
+    // Simple email validation and fake submission for CTA form\
+    const earlyAccessForm = document.getElementById('earlyAccessForm');\
+    const emailInput = document.getElementById('email');\
+    const emailError = document.getElementById('emailError');\
+    const fieldEmail = document.getElementById('fieldEmail');\
+    const successMessage = document.getElementById('successMessage');\
+\
+    if (earlyAccessForm) \{\
+      earlyAccessForm.addEventListener('submit', (e) => \{\
+        e.preventDefault();\
+        const emailValue = (emailInput.value || '').trim();\
+        const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailValue);\
+\
+        // Reset state\
+        emailError.textContent = '';\
+        fieldEmail.classList.remove('error');\
+        successMessage.classList.remove('visible');\
+\
+        if (!emailValue) \{\
+          emailError.textContent = 'Please enter your email address.';\
+          fieldEmail.classList.add('error');\
+          return;\
+        \}\
+\
+        if (!emailValid) \{\
+          emailError.textContent = 'That doesn\'92t look like a valid email. Try again?';\
+          fieldEmail.classList.add('error');\
+          return;\
+        \}\
+\
+        // Simulate success (no backend here)\
+        earlyAccessForm.reset();\
+        successMessage.classList.add('visible');\
+      \});\
+    \}\
+\
+    // Fade-in on scroll\
+    const observer = new IntersectionObserver(\
+      (entries) => \{\
+        entries.forEach((entry) => \{\
+          if (entry.isIntersecting) \{\
+            entry.target.classList.add('visible');\
+            observer.unobserve(entry.target);\
+          \}\
+        \});\
+      \},\
+      \{ threshold: 0.2 \}\
+    );\
+\
+    document.querySelectorAll('.fade-in').forEach((el) => \{\
+      observer.observe(el);\
+    \});\
+\
+    // Footer year\
+    const yearSpan = document.getElementById('year');\
+    if (yearSpan) \{\
+      yearSpan.textContent = new Date().getFullYear();\
+    \}\
+  </script>\
+</body>\
+</html>\
+```}
